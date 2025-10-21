@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>High-IQ Interactive Workbook</title>
+<style>
+body {font-family: Arial, sans-serif; background-color: #0e1117; color: #e4e6eb; margin: 0; padding: 0;}
+header {background: #161b22; padding: 15px; position: sticky; top: 0; z-index: 10;}
+h1 {margin: 0; font-size: 1.5em;}
+button {background: #238636; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer;}
+button:hover {background: #2ea043;}
+select {padding: 6px; border-radius: 5px; background-color: #161b22; color: white; border: 1px solid #30363d;}
+.container {max-width: 900px; margin: 20px auto; padding: 15px;}
+.card {background: #161b22; padding: 15px; border-radius: 10px; margin-bottom: 15px; border: 1px solid #30363d;}
+textarea {width: 100%; height: 80px; background: #0d1117; color: white; border: 1px solid #30363d; border-radius: 5px; padding: 8px;}
+.answer, .explanation {display: none; background: #0d1117; padding: 10px; margin-top: 8px; border-radius: 5px;}
+.timer {font-weight: bold; color: #58a6ff;}
+</style>
+</head>
+<body>
+<header>
+  <h1>High-IQ 4-Week Interactive Workbook</h1>
+  <div>
+    <label>Week: <select id="weekSelect"></select></label>
+    <label>Day: <select id="daySelect"></select></label>
+    <button onclick="loadModules()">Load</button>
+  </div>
+</header>
+<div class="container" id="content"></div>
+<script>
+const weeks = 4, days = 7;
+const modules = ["Working Memory","Processing Speed","Pattern Reasoning","Logic","Quantitative Reasoning","Verbal Reasoning","Metacognition"];
+for (let i=1; i<=weeks; i++) weekSelect.innerHTML += `<option value="${i}">Week ${i}</option>`;
+for (let j=1; j<=days; j++) daySelect.innerHTML += `<option value="${j}">Day ${j}</option>`;
+
+function loadModules(){
+  const w = weekSelect.value, d = daySelect.value;
+  content.innerHTML = `<h2>Week ${w}, Day ${d}</h2>`;
+  modules.forEach((m,i)=>{
+    content.innerHTML += `
+      <div class='card'>
+        <h3>${m}</h3>
+        <p><strong>Task:</strong> Practice tasks for ${m.toLowerCase()} — 10–15 minutes focused work.</p>
+        <textarea placeholder='Write your response or working here...'></textarea>
+        <p><button onclick="reveal(this)">Reveal Answer</button></p>
+        <div class='answer'><strong>Answer:</strong> Sample guidance and explanation for ${m} problems.</div>
+        <div class='explanation'><em>Explanation:</em> Practice cognitive flexibility and pattern analysis.</div>
+      </div>`;
+  });
+}
+function reveal(btn){
+  const ans = btn.parentElement.nextElementSibling;
+  const exp = ans.nextElementSibling;
+  ans.style.display = ans.style.display === "block" ? "none" : "block";
+  exp.style.display = exp.style.display === "block" ? "none" : "block";
+}
+</script>
+</body>
+</html>
